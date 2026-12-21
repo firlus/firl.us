@@ -1,0 +1,14 @@
+---
+import { getEntry, render } from 'astro:content';
+import Base from '../layouts/Base.astro';
+import type { Lang } from '../i18n';
+const { lang } = Astro.props as { lang: Lang };
+const entry = await getEntry('about', lang);
+if (!entry) throw new Error(`src/content/about/${lang}.md is missing`);
+const { Content } = await render(entry);
+---
+
+<Base lang={lang} segments={['about']} title={entry.data.title}>
+  <h1>{entry.data.title}</h1>
+  <div class="prose"><Content /></div>
+</Base>

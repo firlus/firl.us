@@ -1,0 +1,24 @@
+---
+import Base from '../layouts/Base.astro';
+import Hero from '../components/Hero.astro';
+import Credit from '../components/Credit.astro';
+import { profiles, siteName, ui, type Lang } from '../i18n';
+const { lang } = Astro.props as { lang: Lang };
+const [firstName, lastName] = siteName.split(' ');
+---
+
+<Base lang={lang} home pageType="ProfilePage">
+  <Hero lang={lang} />
+  <div class="welcome">
+    <div class="welcome-text">
+      <h1><span>{firstName}</span> <span>{lastName}</span></h1>
+      <p><span>{ui[lang].tagline}</span></p>
+      <ul class="profiles">
+        {profiles.map(({ name, url }) => (
+          <li><a href={url} target="_blank" rel="me noopener">{name}<span class="visually-hidden"> ({ui[lang].newTab})</span></a></li>
+        ))}
+      </ul>
+    </div>
+  </div>
+  <Credit lang={lang} />
+</Base>

@@ -1,0 +1,72 @@
+---
+// Warm dithered gradient behind everything. It is taller than the window; pages
+// other than the landing page show a higher, darker part of it (see .sky in global.css).
+---
+
+<canvas class="sky" aria-hidden="true" transition:persist="sky"></canvas>
+
+<script>
+  const CELL = 3; // CSS pixels per dither dot
+  // Dark at the top, glowing towards the bottom; `stops` are the heights (0 top, 1 bottom).
+  // Text sits on the part up to about 0.8, so keep the colours there dark enough.
+  const ramp = ['#1c0b10', '#36121a', '#551b1c', '#7a2a1f', '#9c3d22', '#ae4a26', '#d87a43', '#f0ad74'].map((hex) =>
+    [1, 3, 5].map((i) => parseInt(hex.slice(i, i + 2), 16)),
+  );
+  const stops = [0, 0.17, 0.3, 0.42, 0.56, 0.84, 1.04, 1.2];
+
+  // 8×8 Bayer matrix, values 0…1
+  const bayer = Array.from({ length: 64 }, (_, i) => {
+    let x = i % 8, y = i >> 3, v = 0;
+    for (let bit = 0; bit < 3; bit++) {
+      v = (v << 2) | (((x ^ y) & 1) << 1) | (y & 1);
+      x >>= 1;
+      y >>= 1;
+    }
+    return (v + 0.5) / 64;
+  });
+
+  // Smooth value noise
+  const hash = (x: number, y: number) => {
+    const n = Math.sin(x * 127.1 + y * 311.7) * 43758.5453;
+    return n - Math.floor(n);
+  };
+  const noise = (x: number, y: number) => {
+    const xi = Math.floor(x), yi = Math.floor(y);
+    const u = (x - xi) ** 2 * (3 - 2 * (x - xi)), v = (y - yi) ** 2 * (3 - 2 * (y - yi));
+    const top = hash(xi, yi) * (1 - u) + hash(xi + 1, yi) * u;
+    const bottom = hash(xi, yi + 1) * (1 - u) + hash(xi + 1, yi + 1) * u;
+    return top * (1 - v) + bottom * v;
+  };
+
+  function draw() {
+    const canvas = document.querySelector<HTMLCanvasElement>('canvas.sky');
+    const ctx = canvas?.getContext('2d');
+    if (!canvas || !ctx) return;
+    const cols = Math.ceil(canvas.clientWidth / CELL), rows = Math.ceil(canvas.clientHeight / CELL);
+    if (!cols || !rows || (canvas.width === cols && canvas.height === rows)) return;
+    canvas.width = cols;
+    canvas.height = rows;
+    const image = ctx.createImageData(cols, rows);
+    for (let y = 0; y < rows; y++) {
+      for (let x = 0; x < cols; x++) {
+        // Bend the bands so that they drift like clouds instead of straight lines.
+        const px = x / rows, py = y / rows;
+        const bend = (noise(px * 2.2 + 3, py * 3.5) - 0.5) * 0.22 + (noise(px * 6 + 9, py * 11) - 0.5) * 0.08;
+        const t = Math.min(1, Math.max(0, py + bend));
+        let i = 0;
+        while (i < ramp.length - 2 && t > stops[i + 1]) i++;
+        const mix = (t - stops[i]) / (stops[i + 1] - stops[i]);
+        const colour = ramp[mix > bayer[(y % 8) * 8 + (x % 8)] ? i + 1 : i];
+        image.data.set([colour[0], colour[1], colour[2], 255], (y * cols + x) * 4);
+      }
+    }
+    ctx.putImageData(image, 0, 0);
+  }
+
+  let frame = 0;
+  addEventListener('resize', () => {
+    cancelAnimationFrame(frame);
+    frame = requestAnimationFrame(draw);
+  });
+  draw();
+</script>

@@ -1,0 +1,68 @@
+# Without "to" it says "today", without "from" there are no dates. Empty sections are not shown.
+# education and volunteering work like experience. skills: - group: Languages / items: [German, English]
+intro: "Full-stack engineer and technical co-founder of a GovTech startup, where I built and operate an AI-driven product end-to-end: agentic search backend, infrastructure, and the customer rollouts that got it into daily production use with members of parliament and public institutions. Seven years of engineering across SAP enterprise development (ABAP, SAPUI5/Fiori), custom web systems with real-time requirements, and LLM-based automation. I like owning a problem from the first customer call to the running deployment."
+
+experience:
+  - title: "Co-Founder"
+    organisation: "Rathauslotse"
+    location: "Freising"
+    from: "November 2026"
+    description: "Full-stack AI firm for municipalities. Citizen chat, mail routing, internal knowledge assistants, document automation, all the way from consulting and implementation to integration and roll-out. Six years as a local councillor taught me what administrations actually need, and that’s exactly what we build."
+
+  - title: "Technical Co-Founder"
+    organisation: "CiviReach UG"
+    location: "Freising"
+    from: "August 2024"
+    description: "AI-powered constituent and contact management for politics and public administration"
+    points:
+      - "Designed and built an agentic search backend: LLM-driven research agents that find, verify and enrich contact data from public sources, cutting the manual effort of maintaining contact and communication records by about 80% on average."
+      - "In daily production use with members of the Bundestag and state parliaments, party associations and municipalities; owned deployments and the customer feedback loop from first demo to rollout."
+      - "Sole owner of architecture, development and operations: Laravel, PostgreSQL, Docker, Hetzner Cloud; observability with Grafana/Loki; workflow automation and LLM orchestration with n8n."
+      - "Geodata processing (electoral districts, administrative boundaries) and API integrations of external data sources."
+      - "Technical lead for a team of three co-founders, one employee and student interns; funded by an EXIST founder grant of the German Federal Ministry for Economic Affairs, secured through the TUM entrepreneurship network."
+
+  - title: "Full-Stack Software Engineer"
+    organisation: "Die Websitemacherei"
+    from: "March 2023"
+    description: "Since August 2024 as external freelance engineer"
+    points:
+      - "Technical lead: study coordination platform for a European reference laboratory, coordinating Europe-wide food-safety studies across more than 100 labs and replacing Excel- and e-mail-based processes for registration, sample shipping, result capture and analysis."
+      - "Lead backend engineer: end-to-end ordering system for quick-service restaurants – admin backend, self-order terminals with card payment, app with online payment and pre-ordering, inventory, kitchen and pickup displays; the backend handles several hundred orders per hour in time-critical operation."
+
+  - title: "Junior Associate, SAP Development (dual study program)"
+    organisation: "projekt0708 GmbH"
+    location: "Munich"
+    from: "October 2018"
+    to: "March 2023"
+    description: "SAP consultancy"
+    points:
+      - "ABAP, Java and SAPUI5/Fiori development for SAP HCM; complemented by Microsoft Azure."
+      - "Employee self-services for a large German drugstore chain and an Austrian beverage group; workforce scheduling for a German state ministry of education."
+      - "Hands-on experience with SAP data models, customizing and interfaces in large enterprise landscapes."
+
+education: []
+volunteering:
+  - title: "Elected Municipal Councillor"
+    organisation: "Municipality of Kirchdorf a. d. Amper"
+    from: 2020
+    to: 2026
+    points:
+      - "Spokesperson for mobility and environment, focus on digitalisation of public administration – six years of seeing how process-driven organisations buy and adopt software."
+
+  - title: "Chair (founding member)"
+    organisation: "CSD Freising e. V."
+    from: "May 2026"
+    points:
+      - "Planned and ran the first Pride Parade in Freising (July 2026), around 2,000 participants."
+
+skills:
+  - group: "AI & agents"
+    items: ["LLM agent workflows", "agentic search pipelines", "MCP", "n8n", "prompt and tool design"]
+  - group: "Core stack"
+    items: ["PHP (Laravel)", "TypeScript (Next.js, React)", "PostgreSQL", "Docker", "REST APIs"]
+  - group: "Enterprise & SAP"
+    items: ["ABAP", "SAPUI5/Fiori", "SAP HCM", "Java", "Microsoft Azure"]
+  - group: "Operations"
+    items: ["Linux servers", "CI/CD (GitHub Actions)", "Grafana/Loki", "Hetzner Cloud"]
+  - group: "Languages"
+    items: ["German (native)", "English (C1)", "French and Italian (basic)"]

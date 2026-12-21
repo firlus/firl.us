@@ -1,0 +1,12 @@
+---
+import { ui, type Lang } from '../i18n';
+const { lang } = Astro.props as { lang: Lang };
+const t = ui[lang].photo;
+---
+
+<div class="credit">
+  <p><span>{t.by} <a href="https://www.instagram.com/joana.bayraktar/" target="_blank" rel="noopener">@joana.bayraktar<span class="visually-hidden"> ({ui[lang].newTab})</span></a></span></p>
+  <p><span>{t.place}</span></p>
+  <p><span>{t.city}</span></p>
+  <p><span>47.0341° N, 28.8160° E</span></p>
+</div>

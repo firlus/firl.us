@@ -1,0 +1,39 @@
+---
+import { render, type CollectionEntry } from 'astro:content';
+import PostCountries from '../components/PostCountries.astro';
+import Base from '../layouts/Base.astro';
+import { countryName, formatDate, path, ui, type Lang } from '../i18n';
+interface Props {
+  lang: Lang;
+  slug: string;
+  entry: CollectionEntry<'blog'>;
+  translated: boolean;
+}
+const { lang, slug, entry, translated } = Astro.props;
+const { title, summary, date, country, category } = entry.data;
+const t = ui[lang];
+// Back to the country, to the map if there are several, otherwise to the blog
+const back =
+  country?.length === 1
+    ? { href: path(lang, 'map', country[0].toLowerCase()), label: countryName(country[0], lang) }
+    : country
+      ? { href: path(lang, 'map'), label: t.nav.map }
+      : { href: path(lang, 'blog'), label: t.back };
+const { Content } = await render(entry);
+---
+
+<Base lang={lang} segments={['blog', slug]} title={title} description={summary} translated={translated}
+  article={{ headline: title, date, countries: (country ?? []).map((code) => countryName(code, lang)) }}
+  crumbs={[{ name: t.nav.blog, href: path(lang, 'blog') }, { name: title, href: path(lang, 'blog', slug) }]}
+>
+  <article>
+    <p class="meta">
+      <time datetime={date.toISOString().slice(0, 10)}>{formatDate(date, lang)}</time>
+      {country && category && <PostCountries lang={lang} category={category} codes={country} />}
+    </p>
+    <h1>{title}</h1>
+    <p class="lead">{summary}</p>
+    <div class="prose"><Content /></div>
+  </article>
+  <p class="back"><a href={back.href}>← {back.label}</a></p>
+</Base>

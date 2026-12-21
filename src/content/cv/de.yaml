@@ -1,0 +1,68 @@
+# Ohne "to" erscheint "heute", ohne "from" gar kein Zeitraum. Leere Abschnitte werden nicht angezeigt.
+# education und volunteering funktionieren wie experience. skills: - group: Sprachen / items: [Deutsch, Englisch]
+intro: "Full-Stack Engineer und Technical Co-Founder eines GovTech-Start-ups. Dort habe ich ein KI-gestütztes Produkt komplett aufgebaut und betreibe es: agentisches Such-Backend, Infrastruktur und die Einführung bei der Kundschaft, durch die es heute täglich bei Abgeordneten und öffentlichen Einrichtungen im Einsatz ist. Sieben Jahre Softwareentwicklung, von SAP im Unternehmensumfeld (ABAP, SAPUI5/Fiori) über individuelle Websysteme mit Echtzeitanforderungen bis zu LLM-basierter Automatisierung. Am liebsten verantworte ich ein Problem vom ersten Kundengespräch bis zum laufenden Deployment."
+
+experience:
+  - title: "Co-Founder"
+    organisation: "Rathauslotse"
+    location: "Freising"
+    from: "November 2026"
+    description: "Full-Stack-KI-Firma für Kommunen. Bürgerchat, Verteilung eingehender Post und E-Mails, interne Wissensassistenten und Dokumentenautomatisierung, von Beratung und Umsetzung bis zu Integration und Einführung. Sechs Jahre im Gemeinderat haben mir gezeigt, was Verwaltungen wirklich brauchen, und genau das bauen wir."
+
+  - title: "Technical Co-Founder"
+    organisation: "CiviReach UG"
+    location: "Freising"
+    from: "August 2024"
+    description: "KI-gestütztes Bürger- und Kontaktmanagement für Politik und öffentliche Verwaltung"
+    points:
+      - "Agentisches Such-Backend konzipiert und gebaut: LLM-gesteuerte Rechercheagenten finden, prüfen und ergänzen Kontaktdaten aus öffentlichen Quellen. Das senkt den manuellen Aufwand für die Pflege von Kontakt- und Kommunikationsdaten im Schnitt um rund 80 %."
+      - "Täglich im Einsatz bei Abgeordneten des Bundestags und der Landtage, Parteiverbänden und Kommunen; Deployments und Kundenfeedback von der ersten Demo bis zur Einführung verantwortet."
+      - "Alleinige Verantwortung für Architektur, Entwicklung und Betrieb: Laravel, PostgreSQL, Docker, Hetzner Cloud; Observability mit Grafana/Loki; Workflow-Automatisierung und LLM-Orchestrierung mit n8n."
+      - "Verarbeitung von Geodaten (Wahlkreise, Verwaltungsgrenzen) und API-Anbindung externer Datenquellen."
+      - "Technische Leitung in einem Team aus drei Co-Foundern, einer angestellten Person und Studierenden im Praktikum; gefördert durch ein EXIST-Gründungsstipendium des Bundeswirtschaftsministeriums, eingeworben über das Gründungsnetzwerk der TUM."
+
+  - title: "Full-Stack Software Engineer"
+    organisation: "Die Websitemacherei"
+    from: "März 2023"
+    description: "Seit August 2024 extern und freiberuflich"
+    points:
+      - "Technische Leitung: Plattform zur Studienkoordination für ein europäisches Referenzlabor. Sie koordiniert europaweite Studien zur Lebensmittelsicherheit mit mehr als 100 Laboren und ersetzt Excel- und E-Mail-basierte Abläufe für Anmeldung, Probenversand, Ergebniserfassung und Auswertung."
+      - "Leitung der Backend-Entwicklung: durchgängiges Bestellsystem für die Schnellgastronomie mit Admin-Backend, Selbstbedienungsterminals mit Kartenzahlung, App mit Onlinezahlung und Vorbestellung, Lagerbestand sowie Küchen- und Abholdisplays. Das Backend verarbeitet mehrere Hundert Bestellungen pro Stunde im zeitkritischen Betrieb."
+
+  - title: "Junior Associate, SAP-Entwicklung (duales Studium)"
+    organisation: "projekt0708 GmbH"
+    location: "München"
+    from: "Oktober 2018"
+    to: "März 2023"
+    description: "SAP-Beratung"
+    points:
+      - "Entwicklung mit ABAP, Java und SAPUI5/Fiori für SAP HCM, ergänzt durch Microsoft Azure."
+      - "Employee Self-Services für eine große deutsche Drogeriekette und einen österreichischen Getränkekonzern; Personaleinsatzplanung für das Kultusministerium eines deutschen Bundeslandes."
+      - "Praktische Erfahrung mit SAP-Datenmodellen, Customizing und Schnittstellen in großen Unternehmenslandschaften."
+
+education: []
+volunteering:
+  - title: "Gewähltes Mitglied des Gemeinderats"
+    organisation: "Gemeinde Kirchdorf a. d. Amper"
+    from: 2020
+    to: 2026
+    points:
+      - "Referat für Mobilität und Umwelt, Schwerpunkt Digitalisierung der Verwaltung. Sechs Jahre Einblick, wie prozessgetriebene Organisationen Software einkaufen und einführen."
+
+  - title: "Vorsitz (Gründungsmitglied)"
+    organisation: "CSD Freising e. V."
+    from: "Mai 2026"
+    points:
+      - "Den ersten Christopher Street Day in Freising geplant und durchgeführt (Juli 2026), rund 2.000 Teilnehmende."
+
+skills:
+  - group: "KI & Agenten"
+    items: ["LLM-Agenten-Workflows", "agentische Suchpipelines", "MCP", "n8n", "Prompt- und Tool-Design"]
+  - group: "Core Stack"
+    items: ["PHP (Laravel)", "TypeScript (Next.js, React)", "PostgreSQL", "Docker", "REST-APIs"]
+  - group: "Enterprise & SAP"
+    items: ["ABAP", "SAPUI5/Fiori", "SAP HCM", "Java", "Microsoft Azure"]
+  - group: "Betrieb"
+    items: ["Linux-Server", "CI/CD (GitHub Actions)", "Grafana/Loki", "Hetzner Cloud"]
+  - group: "Sprachen"
+    items: ["Deutsch (Muttersprache)", "Englisch (C1)", "Französisch und Italienisch (Grundkenntnisse)"]

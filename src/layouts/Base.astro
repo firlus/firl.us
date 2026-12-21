@@ -1,0 +1,107 @@
+---
+import '@fontsource-variable/anybody/standard.css';
+import '@fontsource-variable/bricolage-grotesque/wght.css';
+import '@fontsource-variable/martian-mono/standard.css';
+import '../styles/global.css';
+import { ClientRouter } from 'astro:transitions';
+import LegalLinks from '../components/LegalLinks.astro';
+import Sky from '../components/Sky.astro';
+import { otherLang, path, siteName, ui, type Lang } from '../i18n';
+import { absolute, shareImage, structuredData, type Crumb } from '../seo';
+
+interface Props {
+  lang: Lang;
+  /** Path segments without language, e.g. ['blog', 'my-post'] */
+  segments?: string[];
+  title?: string;
+  description?: string;
+  /** false: no counterpart in the other language, switch leads to the section */
+  translated?: boolean;
+  home?: boolean;
+  /** Nothing but the map: no scrolling, no text column */
+  fullscreen?: boolean;
+  /** For pages without content of their own; keep in step with sitemap.xml.ts */
+  noindex?: boolean;
+  pageType?: 'WebPage' | 'ProfilePage' | 'CollectionPage';
+  /** Way to this page below the landing page, the page itself last */
+  crumbs?: Crumb[];
+  article?: { headline: string; date: Date; countries: string[] };
+}
+
+const { lang, segments = [], title, description, translated = true, home = false, fullscreen = false, noindex = false, pageType, crumbs, article } = Astro.props;
+const t = ui[lang];
+const other = otherLang(lang);
+const switchPath = path(other, ...(translated ? segments : segments.slice(0, 1)));
+const canonical = absolute(path(lang, ...segments));
+const fullTitle = title ? `${title} – ${siteName}` : t.homeTitle;
+const text = description ?? t.description;
+const section = segments[0];
+const nav = [
+  ['cv', t.nav.cv],
+  ['blog', t.nav.blog],
+  ['map', t.nav.map],
+] as const;
+---
+
+<!doctype html>
+<html lang={lang}>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{fullTitle}</title>
+    <meta name="theme-color" content="#36121a" />
+    <meta name="description" content={text} />
+    <meta name="author" content={siteName} />
+    <link rel="icon" href="/favicon.ico" sizes="32x32" />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <link rel="manifest" href="/manifest.json" />
+    {noindex ? <meta name="robots" content="noindex, follow" /> : <link rel="canonical" href={canonical} />}
+    {
+      translated && !noindex && (
+        <>
+          <link rel="alternate" hreflang={lang} href={canonical} />
+          <link rel="alternate" hreflang={other} href={absolute(switchPath)} />
+          <link rel="alternate" hreflang="x-default" href={absolute(path('de', ...segments))} />
+        </>
+      )
+    }
+    <meta property="og:type" content={article ? 'article' : 'website'} />
+    <meta property="og:site_name" content={siteName} />
+    <meta property="og:locale" content={lang === 'de' ? 'de_DE' : 'en_GB'} />
+    {translated && <meta property="og:locale:alternate" content={lang === 'de' ? 'en_GB' : 'de_DE'} />}
+    {article && <meta property="article:published_time" content={article.date.toISOString()} />}
+    <meta property="og:title" content={fullTitle} />
+    <meta property="og:description" content={text} />
+    <meta property="og:url" content={canonical} />
+    <meta property="og:image" content={shareImage} />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content={t.photoAlt} />
+    <meta name="twitter:card" content="summary_large_image" />
+    {!noindex && <script is:inline type="application/ld+json" set:html={structuredData({ lang, url: canonical, title: fullTitle, description: text, type: pageType, crumbs, article })} />}
+    <ClientRouter />
+  </head>
+  <body class:list={{ home, fullscreen }}>
+    <Sky />
+    <a class="skip" href="#content">{t.skip}</a>
+    <header class="site-header">
+      <a class="brand" href={path(lang)} aria-current={home ? 'page' : undefined}>{siteName}</a>
+      <nav aria-label={t.navLabel}>
+        {
+          nav.map(([key, label]) => (
+            <a href={path(lang, key)} aria-current={section === key ? (segments.length > 1 ? 'true' : 'page') : undefined}>
+              {label}
+            </a>
+          ))
+        }
+      </nav>
+      <a class="lang" href={switchPath} hreflang={other} lang={other} aria-label={t.switchTo}>{other.toUpperCase()}</a>
+    </header>
+    <slot name="top" />
+    <main id="content" tabindex="-1">
+      <slot />
+    </main>
+    <footer class="legal"><nav aria-label={t.legal.label}><LegalLinks lang={lang} /></nav></footer>
+  </body>
+</html>

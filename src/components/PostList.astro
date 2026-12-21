@@ -1,0 +1,48 @@
+---
+import PostCountries from './PostCountries.astro';
+import type { Post } from '../blog';
+import { formatDate, path, ui, type Lang } from '../i18n';
+interface Props {
+  lang: Lang;
+  posts: Post[];
+  /** Show country and category, off on the country's own page */
+  showCountry?: boolean;
+}
+const { lang, posts, showCountry = true } = Astro.props;
+const t = ui[lang];
+---
+
+<ul class="posts">
+  {
+    posts.map(({ entry: { data }, lang: postLang, slug }) => {
+      const foreign = postLang !== lang ? postLang : undefined;
+      const external = data.type === 'link';
+      return (
+        <li>
+          <p class="meta">
+            <time datetime={data.date.toISOString().slice(0, 10)}>{formatDate(data.date, lang)}</time>
+            {external && <span>{data.source}</span>}
+            {showCountry && data.country && data.category && (
+              <PostCountries lang={lang} category={data.category} codes={data.country} />
+            )}
+            {foreign && (
+              <span class="badge" title={t.otherLanguage}>{foreign.toUpperCase()}</span>
+            )}
+          </p>
+          <h2 lang={foreign}>
+            {external ? (
+              <a href={data.url} target="_blank" rel="noopener">
+                {data.title}
+                <span aria-hidden="true"> ↗</span>
+                <span class="visually-hidden" lang={lang}> ({t.newTab})</span>
+              </a>
+            ) : (
+              <a href={path(postLang, 'blog', slug)}>{data.title}</a>
+            )}
+          </h2>
+          <p lang={foreign}>{data.summary}</p>
+        </li>
+      );
+    })
+  }
+</ul>

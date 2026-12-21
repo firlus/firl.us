@@ -1,0 +1,193 @@
+---
+import { countryPosts, travelledCountries } from '../blog';
+import { countryName, path, ui, type Lang } from '../i18n';
+import { continentKeys, continents, countries, HEIGHT, URAL, WIDTH, type Box } from '../worldmap';
+
+const { lang } = Astro.props as { lang: Lang };
+const t = ui[lang].map;
+const travelled = new Set(await travelledCountries());
+const list = await Promise.all(
+  [...countries.values()].map(async (c) => {
+    const visited = travelled.has(c.code);
+    const posts = visited ? (await countryPosts(lang, c.code)).length : 0;
+    const status = posts ? `${posts} ${posts === 1 ? t.posts.one : t.posts.other}` : visited ? t.visited : t.notVisited;
+    return { ...c, visited, status, name: countryName(c.code, lang) };
+  }),
+);
+// Small ones last, so that they lie on top of the country around them
+list.sort((a, b) => Number(a.tiny) - Number(b.tiny));
+const boxText = (b: Box) => [b.x, b.y, b.w, b.h].join();
+---
+
+<div class="map" transition:persist={`map-${lang}`} data-base={path(lang, 'map')} data-size={`${WIDTH},${HEIGHT}`} data-ural={URAL}>
+  <svg aria-hidden="true">
+    <g class="world">
+      {
+        continentKeys.map((key) => (
+          <g class="continent" data-place={key} data-box={boxText(continents[key])} data-name={t.continents[key]}>
+            {list.filter((c) => c.continent === key).map((c) => (
+              <path
+                class:list={['country', { visited: c.visited, tiny: c.tiny }]}
+                d={c.path}
+                data-place={c.code.toLowerCase()}
+                data-box={boxText(c)}
+                data-name={c.name}
+                data-status={c.status}
+              />
+            ))}
+          </g>
+        ))
+      }
+    </g>
+  </svg>
+  <p class="map-label" aria-hidden="true" hidden></p>
+  {/* The same ways through the map for keyboard and screen reader */}
+  <nav class="visually-hidden" aria-label={t.label}>
+    <ul>
+      {
+        continentKeys.map((key) => (
+          <li>
+            <a href={path(lang, 'map', key)} data-for={key}>{t.continents[key]}</a>
+            <ul>
+              {list.filter((c) => c.continent === key && c.visited).map((c) => (
+                <li><a href={path(lang, 'map', c.code.toLowerCase())} data-for={c.code.toLowerCase()}>{c.name}, {c.status}</a></li>
+              ))}
+            </ul>
+          </li>
+        ))
+      }
+    </ul>
+  </nav>
+</div>
+
+<script>
+  import { navigate } from 'astro:transitions/client';
+
+  const ready = new WeakSet<Element>();
+  const place = () => location.pathname.match(/\/map\/([a-z-]+)\/$/)?.[1];
+  const find = (map: Element, name?: string) => (name ? map.querySelector<SVGElement>(`[data-place="${name}"]`) : null);
+  const numbers = (text?: string) => (text ?? '').split(',').map(Number);
+
+  /** Moves the map so that the current place fills its part of the window. */
+  function show(map: HTMLElement, animate: boolean) {
+    const target = find(map, place());
+    const isCountry = !!target?.classList.contains('country');
+    const continent = isCountry ? target!.closest<SVGElement>('.continent')! : target;
+    map.dataset.level = isCountry ? 'country' : continent ? 'continent' : 'world';
+    map.querySelectorAll('.current').forEach((e) => e.classList.remove('current'));
+    target?.classList.add('current');
+    continent?.classList.add('current');
+
+    const W = innerWidth, H = innerHeight, top = document.querySelector('.site-header')!.clientHeight;
+    map.style.setProperty('--top', `${top}px`);
+    const fit = (w: number, h: number, width: number, height: number) => Math.min((width * 0.92) / w, (height * 0.92) / h);
+    const [worldW, worldH] = numbers(map.dataset.size);
+    let [x, y, w, h] = [worldW / 2, worldH / 2, worldW, worldH];
+    if (continent) [x, y, w, h] = numbers(continent.dataset.box);
+    let scale = fit(w, h, W, H - top), left = W / 2, middle = top + (H - top) / 2;
+    if (isCountry) {
+      // The popup takes the left half, on upright windows the lower one.
+      const upright = W < H;
+      [x, y, w, h] = numbers(target!.dataset.box);
+      scale = Math.min(scale, fit(w, h, (upright ? W : W / 2) * 0.85, (upright ? H / 2 - top : H - top) * 0.85));
+      if (upright) middle = top + (H / 2 - top) / 2;
+      else left = W * 0.75;
+    }
+    const world = map.querySelector<SVGGElement>('.world')!;
+    map.classList.toggle('still', !animate);
+    void world.getBoundingClientRect(); // start from the present position
+    world.style.transform = `translate(${left - x * scale}px, ${middle - y * scale}px) scale(${scale})`;
+    map.classList.add('ready');
+  }
+
+  function setup(map: HTMLElement) {
+    const svg = map.querySelector('svg')!;
+    const label = map.querySelector<HTMLElement>('.map-label')!;
+    const go = (name?: string) => navigate(map.dataset.base + (name ? `${name}/` : ''));
+
+    /** What a click at this point opens: first the continent, inside it the country */
+    const at = (e: PointerEvent | MouseEvent) => {
+      let country = (e.target as Element).closest<SVGElement>('.country');
+      if ((e as PointerEvent).pointerType === 'touch' && map.dataset.level !== 'world') {
+        // Fingers cannot hit Vatican City exactly: take a small visited country right next to the tap.
+        let nearest = 12;
+        for (const tiny of map.querySelectorAll<SVGElement>('.continent.current .tiny.visited')) {
+          const b = tiny.getBoundingClientRect();
+          const distance = Math.hypot(b.left + b.width / 2 - e.clientX, b.top + b.height / 2 - e.clientY);
+          if (distance < nearest) [nearest, country] = [distance, tiny];
+        }
+      }
+      if (!country) return null;
+      const continent = country.closest<SVGElement>('.continent')!;
+      if (map.dataset.level !== 'world' && (continent.classList.contains('current') || country.dataset.place === 'ru')) return country;
+      if (country.dataset.place === 'ru') {
+        const matrix = map.querySelector<SVGGElement>('.world')!.getScreenCTM()!;
+        if ((e.clientX - matrix.e) / matrix.a > Number(map.dataset.ural)) return find(map, 'asia');
+      }
+      return continent;
+    };
+    const highlight = (target: Element | null) => {
+      map.querySelectorAll('.hover').forEach((e) => e !== target && e.classList.remove('hover'));
+      target?.classList.add('hover');
+    };
+
+    svg.addEventListener('pointermove', (e) => {
+      if (e.pointerType !== 'mouse') return;
+      const target = at(e);
+      highlight(target);
+      label.hidden = !target;
+      const open = !!target && (target.classList.contains('continent') || target.classList.contains('visited'));
+      svg.style.cursor = open ? 'pointer' : '';
+      if (!target) return;
+      label.textContent = [target.dataset.name, target.dataset.status].filter(Boolean).join(' / ');
+      const x = Math.min(e.clientX + 16, innerWidth - label.offsetWidth - 8);
+      label.style.transform = `translate(${x}px, ${Math.max(4, e.clientY - 34)}px)`;
+    });
+    const clear = () => {
+      label.hidden = true;
+      highlight(null);
+    };
+    svg.addEventListener('pointerleave', clear);
+
+    // One level up: from the country to its continent, from there to the world
+    const up = () => {
+      if (map.dataset.level === 'country') go(map.querySelector<SVGElement>('.continent.current')!.dataset.place);
+      else if (map.dataset.level === 'continent') go();
+    };
+    svg.addEventListener('click', (e) => {
+      const target = at(e);
+      if (!target) return up();
+      if (target.classList.contains('country') && !target.classList.contains('visited')) return;
+      clear();
+      if (target.dataset.place !== place()) go(target.dataset.place);
+    });
+    document.addEventListener('keydown', (e) => e.key === 'Escape' && map.isConnected && up());
+
+    const nav = map.querySelector('nav')!;
+    nav.addEventListener('focusin', (e) => highlight(find(map, (e.target as HTMLElement).dataset.for)));
+    nav.addEventListener('focusout', clear);
+  }
+
+  // The map element stays the same between its pages, so it can travel from place to place.
+  document.addEventListener('astro:page-load', () => {
+    const map = document.querySelector<HTMLElement>('.map');
+    if (!map) return;
+    const isNew = !ready.has(map);
+    if (isNew) {
+      setup(map);
+      ready.add(map);
+    }
+    show(map, !isNew);
+  });
+  // From one place on the map to the next the sky stands still. Its transition would only
+  // keep the map from being clicked, see [data-map-move] in global.css.
+  let fromMap = false;
+  document.addEventListener('astro:before-swap', () => (fromMap = !!document.querySelector('.map')));
+  document.addEventListener('astro:after-swap', () =>
+    document.documentElement.toggleAttribute('data-map-move', fromMap && !!document.querySelector('.map')),
+  );
+  addEventListener('resize', () => {
+    const map = document.querySelector<HTMLElement>('.map');
+    if (map) show(map, false);
+  });
+</script>

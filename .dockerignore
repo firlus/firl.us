@@ -1,0 +1,10 @@
+node_modules
+dist
+.astro
+.git
+.env
+background.jpeg
+background.png
+deploy/prod
+README.md
+.github

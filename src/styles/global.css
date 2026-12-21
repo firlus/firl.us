@@ -1,0 +1,366 @@
+:root {
+  --ink: #fff3e4;
+  --muted: #ffeedc;
+  --accent: #ffc68f;
+  --line: rgb(255 225 195 / 0.35);
+  --display: 'Anybody Variable', Impact, sans-serif;
+  --mono: 'Martian Mono Variable', ui-monospace, monospace;
+  --header: 4.5rem;
+  --gutter: clamp(1.25rem, 5vw, 4rem);
+  --float: 800ms;
+  --parallax: 35lvh; /* how far the gradient follows the photo downwards */
+  color-scheme: dark;
+}
+
+* { box-sizing: border-box; }
+
+html {
+  font: 1.0625rem/1.65 'Bricolage Grotesque Variable', system-ui, sans-serif;
+  color: var(--ink);
+  background: #36121a;
+  -webkit-text-size-adjust: 100%;
+}
+
+body { margin: 0; min-height: 100svh; }
+
+/* Drawn by Sky.astro. The plain gradient is only seen without JavaScript. */
+.sky {
+  view-transition-name: sky;
+  position: fixed;
+  z-index: -2;
+  top: calc(-1 * var(--parallax));
+  left: 0;
+  width: 100%;
+  height: calc(100lvh + var(--parallax));
+  background: linear-gradient(#1c0b10, #7a2a1f 42%, #ae4a26 84%, #c9683a);
+  image-rendering: pixelated;
+  pointer-events: none;
+}
+body:not(.home) .sky { top: 0; }
+
+h1, h2, h3 { font-family: var(--display); font-weight: 900; line-height: 1.05; text-wrap: balance; margin: 0; hyphens: auto; overflow-wrap: break-word; }
+h1 { font-size: clamp(2rem, 6vw, 3.25rem); font-stretch: 130%; letter-spacing: -0.02em; }
+h2 { font-size: 1.4rem; font-stretch: 115%; }
+h3 { font-size: 1.05rem; font-weight: 800; font-stretch: 105%; line-height: 1.3; }
+p { margin: 0; text-wrap: pretty; }
+a { color: inherit; text-decoration-color: var(--accent); text-underline-offset: 0.2em; text-decoration-thickness: 1px; }
+a:hover { text-decoration-thickness: 2px; }
+:focus-visible { outline: 2px solid var(--accent); outline-offset: 4px; border-radius: 2px; }
+body:not(.home) main { view-transition-name: content; }
+.welcome-text { view-transition-name: welcome; }
+main:focus { outline: none; }
+
+/* Header */
+.site-header {
+  view-transition-name: site-header;
+  position: relative;
+  z-index: 1;
+  display: flex;
+  align-items: center;
+  gap: clamp(0.9rem, 3vw, 2rem);
+  height: var(--header);
+  padding-inline: var(--gutter);
+}
+.site-header nav { display: flex; gap: inherit; margin-left: auto; }
+.site-header a { color: var(--ink); text-decoration: none; padding-block: 0.6rem; white-space: nowrap; }
+.site-header a:hover, .site-header nav a[aria-current] { text-decoration: underline 2px var(--accent); text-underline-offset: 0.4em; }
+.brand { font: 900 1rem var(--display); font-stretch: 115%; }
+.home .brand { visibility: hidden; } /* the large name is right below */
+.site-header .lang { font: 0.8rem var(--mono); color: var(--muted); }
+
+.skip { position: absolute; left: -999rem; z-index: 2; background: #36121a; padding: 0.75rem 1rem; }
+.skip:focus { left: 1rem; top: 1rem; }
+.visually-hidden { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+
+/* Landing page */
+.hero {
+  view-transition-name: hero;
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  /* x: keeps the person centred on narrow screens.
+     y: on windows wider than the photo, up to 30% of it sits below the window
+     (39.4vw = 70% of the photo's height at full width), so the head stays visible. */
+  object-position: 48% min(0px, 100dvh - 39.4vw);
+}
+.home { overflow: hidden; }
+.home main { padding-inline: var(--gutter); }
+/* Both lines get the letter width that makes them equally long (4.89em). */
+.welcome h1 { font-size: 3.1rem; line-height: 0.9; hyphens: none; }
+.welcome h1 span { display: block; white-space: nowrap; }
+.welcome h1 span:first-child { font-stretch: 112.3%; }
+.welcome h1 span:last-child { font-stretch: 150%; }
+.welcome p { max-width: 26rem; margin-top: 0.7rem; font-size: 1rem; line-height: 1.4; }
+.profiles { display: flex; flex-wrap: wrap; gap: 0.4rem 1.1rem; margin: 0.6rem 0 0; padding: 0; list-style: none; font: 0.8rem/1.8 var(--mono); }
+.profiles a { display: block; padding-block: 0.15rem; }
+/* Upright phones: the text sits in the sky, so the photo moves down to make room for it. */
+@media (max-aspect-ratio: 74/100) { .hero { top: 7.5rem; bottom: -7.5rem; } }
+
+/* Beside the person, vertically centred. Portrait phones have no room there and
+   keep the text in the sky above the head. */
+@media (min-aspect-ratio: 3/4) {
+  .welcome {
+    /* Same maths as .hero: width of the photo, then the person's left edge in it. */
+    --photo: max(100vw, 177.73dvh);
+    --person: calc((100vw - var(--photo)) * 0.48 + var(--photo) * 0.434);
+    position: fixed;
+    inset-block: 0;
+    left: var(--gutter);
+    width: calc(var(--person) - var(--gutter) - clamp(0.75rem, 2.5vw, 4rem));
+    display: grid;
+    align-content: center;
+    justify-content: end;
+    container-type: inline-size;
+  }
+  .welcome h1 { font-size: clamp(2.25rem, min(20cqi, 18vh), 13rem); text-shadow: 0 0 0.3em rgb(28 11 16 / 0.6); }
+  .welcome p { max-width: 100cqi; margin-top: 1.1rem; font-size: clamp(0.9rem, 4cqi, 2.2rem); line-height: 1.6; }
+  .profiles { gap: 0.5rem; margin-top: 0.9rem; font-size: clamp(0.75rem, 2.8cqi, 1.4rem); }
+  .profiles a { padding: 0.15em 0.6em; background: #1c0b10; }
+  .profiles a:hover { color: #1c0b10; background: var(--accent); }
+  /* Strips keep it readable in front of the buildings and the ground. */
+  .welcome p span { padding: 0.15em 0.5em; background: #1c0b10; box-decoration-break: clone; -webkit-box-decoration-break: clone; }
+}
+
+/* Phones held sideways: everything smaller, and clear of the legal links below. */
+@media (max-height: 27rem) and (min-aspect-ratio: 1/1) {
+  .welcome { padding-bottom: 1.5rem; }
+  .welcome h1 { font-size: min(18cqi, 14vh); }
+  .welcome p { margin-top: 0.6rem; font-size: 0.8rem; line-height: 1.55; }
+  .profiles { gap: 0.3rem; margin-top: 0.5rem; font-size: 0.65rem; }
+}
+
+/* Photo credit; dark, because this corner of the photo is the bright puddle. */
+.credit {
+  view-transition-name: credit;
+  position: fixed;
+  right: var(--gutter);
+  bottom: clamp(1rem, 3vh, 2rem);
+  font: 500 0.7rem/1.75 var(--mono);
+  color: #1c0b10;
+  text-align: right;
+}
+.credit a { text-decoration-color: currentColor; }
+/* No calm puddle in this corner on upright or small windows (dark reflection) and very
+   wide ones (rubble), so each line gets a strip. */
+@media (max-aspect-ratio: 1/1), (min-aspect-ratio: 21/10), (max-width: 80rem) {
+  .credit { color: var(--ink); }
+  .credit p > span { padding: 0.2em 0.5em; background: #1c0b10; }
+}
+
+@media (max-width: 34rem) { .credit { font-size: 0.625rem; } }
+
+/* Content pages */
+body:not(.home) main {
+  max-width: 44rem;
+  margin-inline: auto;
+  padding: clamp(2rem, 7vh, 5rem) 1.25rem 6rem;
+}
+.lead { margin-top: 1rem; font-size: 1.2rem; line-height: 1.5; color: var(--muted); }
+.meta { display: flex; flex-wrap: wrap; gap: 0.25rem 1rem; font: 0.75rem/1.8 var(--mono); color: var(--muted); }
+.badge { border: 1px solid currentColor; padding-inline: 0.35rem; }
+main > div[lang] { margin-top: 2.5rem; }
+
+.posts { list-style: none; padding: 0; margin: 3rem 0 0; }
+.posts li { padding-block: 1.75rem; border-top: 1px solid var(--line); }
+.posts h2 { margin-block: 0.35rem 0.5rem; }
+.posts h2 a { color: inherit; text-decoration: none; }
+.posts h2 a:hover { color: var(--accent); text-decoration: underline 1px; }
+
+/* Legal links: at the end of content pages, in a corner of the landing page and the map */
+.legal { font: 0.7rem/1.75 var(--mono); }
+.legal nav { display: flex; gap: 1.25rem; }
+footer.legal { max-width: 44rem; margin-inline: auto; padding: 0 1.25rem 2rem; }
+.home footer.legal, .fullscreen footer.legal { position: fixed; bottom: 1.5rem; max-width: none; margin: 0; padding: 0.2em 0.6em; background: #1c0b10; }
+.home footer.legal { view-transition-name: legal-home; left: var(--gutter); bottom: clamp(1rem, 3vh, 2rem); }
+.fullscreen footer.legal { view-transition-name: legal-map; right: var(--gutter); }
+.popup .legal { display: none; }
+@media (max-width: 48rem) { .home .credit { bottom: calc(clamp(1rem, 3vh, 2rem) + 2.25rem); } }
+
+/* World map */
+.fullscreen { overflow: hidden; }
+body.fullscreen main { view-transition-name: none; max-width: none; padding: 0; }
+.map { view-transition-name: map; position: fixed; inset: 0; z-index: 0; }
+/* Land fades out behind the navigation, so that its text stays readable. */
+.map svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+  mask-image: linear-gradient(transparent calc(var(--top, var(--header)) * 0.75), #000 calc(var(--top, var(--header)) + 1.5rem));
+}
+.world { transform-origin: 0 0; transition: transform 1.1s cubic-bezier(0.6, 0, 0.2, 1); }
+.map.still .world { transition: none; }
+.map:not(.ready) .world { visibility: hidden; }
+/* The invisible stroke makes the gaps between countries clickable as well. */
+.country { fill: #8b8b8b; stroke: transparent; stroke-width: 2.6; stroke-linejoin: round; pointer-events: all; transition: fill 200ms; }
+.country.visited { fill: #fff; }
+.country.tiny { stroke: #7a2a1f; stroke-width: 0.4; }
+/* The place under the pointer; on the world map that is a whole continent */
+.continent.hover .country, .country.hover { fill: #a9a3a0; }
+.continent.hover .country.visited { fill: #fff; }
+.country.visited.hover { fill: var(--accent); }
+.map-label { position: absolute; top: 0; left: 0; padding: 0.15em 0.6em; font: 0.75rem/1.8 var(--mono); white-space: nowrap; background: #1c0b10; pointer-events: none; }
+.map-back { position: fixed; left: var(--gutter); bottom: 1.5rem; padding: 0.4em 0.8em; font: 0.8rem/1.8 var(--mono); text-decoration: none; background: #1c0b10; }
+.map-hint { position: fixed; left: var(--gutter); bottom: 1.5rem; max-width: min(23rem, 100vw - 2 * var(--gutter)); padding: 0.5em 0.8em; font: 0.75rem/1.6 var(--mono); background: #1c0b10; pointer-events: none; }
+@media (max-width: 48rem) { .map-hint { bottom: 4rem; } }
+/* Low windows: narrow enough to stay left of South America */
+@media (max-height: 44rem) and (min-aspect-ratio: 1/1) { .map-hint { max-width: 14rem; bottom: 1.5rem; font-size: 0.65rem; } }
+.map-back:hover, .popup .close:hover { color: #1c0b10; background: var(--accent); }
+
+.popup {
+  view-transition-name: popup;
+  position: fixed;
+  top: calc(var(--header) + 0.5rem);
+  bottom: 1.5rem;
+  left: var(--gutter);
+  width: calc(50vw - var(--gutter) * 1.5);
+  max-width: 46rem;
+  padding: clamp(1.25rem, 3vw, 2.5rem);
+  overflow-y: auto;
+  background: #1c0b10;
+}
+.popup h1 { padding-right: 3rem; font-size: clamp(1.75rem, 3.6vw, 3rem); }
+.popup .close { position: absolute; top: 0; right: 0; width: 3rem; font: 1.5rem/3rem var(--mono); text-align: center; text-decoration: none; }
+.popup section { margin-top: 2rem; }
+.popup .posts { margin-top: 0.75rem; }
+.popup .posts li { padding-block: 1rem; }
+.popup .posts h2 { font-size: 1.1rem; }
+@media (orientation: portrait) {
+  .popup { top: 50svh; bottom: 0; left: 0; width: 100%; max-width: none; }
+  /* It covers the corner with the legal links, so it has its own. */
+  .popup .legal { display: flex; gap: 1.25rem; margin-top: 2.5rem; }
+  .fullscreen:has(.popup) footer.legal { display: none; }
+}
+
+article h1 { margin-top: 0.5rem; }
+.prose { margin-top: 2.5rem; overflow-wrap: break-word; }
+.prose > * + * { margin-top: 1.25rem; }
+.prose h2 { margin-top: 2.75rem; }
+.prose h3 { margin-top: 2rem; }
+.prose img { max-width: 100%; height: auto; }
+.prose pre { overflow-x: auto; padding: 1rem; }
+code { font-family: var(--mono); font-size: 0.82em; }
+.prose blockquote { margin-inline: 0; padding-left: 1.25rem; border-left: 2px solid var(--accent); }
+.back { margin-top: 3.5rem; }
+
+.cv { margin-top: 3rem; }
+.cv ol { list-style: none; padding: 0; margin: 1rem 0 0; }
+.cv ol > li, .cv dl > div {
+  display: grid;
+  grid-template-columns: 10rem 1fr;
+  gap: 0.25rem 1.5rem;
+  padding-block: 1rem;
+  border-top: 1px solid var(--line);
+}
+.cv ul { margin: 0.75rem 0 0; padding-left: 1.1rem; }
+.cv ul li + li { margin-top: 0.4rem; }
+.cv dl { margin: 1rem 0 0; }
+.cv dt { font-weight: 650; }
+.cv dd { margin: 0; }
+.period, .organisation { color: var(--muted); }
+.period { font: 0.75rem/2.3 var(--mono); }
+
+@media (max-width: 34rem) {
+  .site-header { font-size: 0.95rem; }
+  .home .brand { display: none; }
+  .home nav { margin-left: 0; }
+  .home .lang { margin-left: auto; }
+  .cv ol > li, .cv dl > div { grid-template-columns: 1fr; }
+  .period:empty { display: none; }
+}
+@media (max-width: 26rem) {
+  /* Narrower letters, so that long German words fit on one line. */
+  body:not(.home) h1 { font-stretch: 100%; }
+  h2 { font-size: 1.3rem; font-stretch: 90%; }
+  .site-header { gap: 0.8rem; font-size: 0.9rem; }
+  body:not(.home) .site-header { flex-wrap: wrap; height: auto; padding-top: 0.5rem; row-gap: 0; }
+  body:not(.home) .site-header nav { order: 1; width: 100%; margin: 0; }
+  body:not(.home) .lang { margin-left: auto; }
+}
+
+/* Small phones: keep the text within the sky, above the head. */
+@media (max-height: 44rem) and (max-aspect-ratio: 3/4) {
+  .home { --header: 3rem; }
+  .welcome h1 { font-size: 2.25rem; }
+  .welcome p { margin-top: 0.5rem; font-size: 0.9rem; line-height: 1.35; }
+}
+
+@media (max-width: 22rem) {
+  .site-header { gap: 0.55rem; font-size: 0.82rem; }
+  .fullscreen footer.legal { padding-inline: 0.4em; font-size: 0.625rem; }
+  .fullscreen footer.legal nav { gap: 0.6rem; }
+}
+
+/* Page transitions. The photo exists on the landing page only, so its snapshot
+   is an only child when it leaves or enters. Between the two landing pages both
+   snapshots exist and the photo stays put. */
+@keyframes float-out { to { transform: translateY(100%); } }
+@keyframes float-in { from { transform: translateY(100%); } }
+@keyframes fly-left { to { transform: translateX(-100vw); } }
+@keyframes leave-right { to { transform: translateX(100vw); } }
+@keyframes return-right { from { transform: translateX(100vw); } }
+@keyframes fly-right { from { transform: translateX(-100vw); } }
+@keyframes content-out { to { opacity: 0; } }
+@keyframes content-in { from { opacity: 0; transform: translateY(1.5rem); } }
+
+::view-transition-old(hero):only-child { animation: float-out var(--float) cubic-bezier(0.55, 0, 0.75, 0.4) both; }
+::view-transition-new(hero):only-child { animation: float-in var(--float) cubic-bezier(0.2, 0.7, 0.3, 1) both; }
+/* The gradient moves by itself because .sky sits lower on content pages. It covers
+   less distance in more time than the photo, which gives the parallax. */
+::view-transition-group(sky) { animation-duration: 1200ms; animation-timing-function: cubic-bezier(0.3, 0, 0.2, 1); }
+[data-map-move]::view-transition-group(*) { animation-duration: 0s; }
+[data-map-move]::view-transition-new(popup):only-child { animation-duration: 500ms; animation-delay: 100ms; }
+[data-map-move]::view-transition-old(popup):only-child { animation-duration: 300ms; }
+::view-transition-old(sky) { display: none; }
+::view-transition-new(sky) { animation: none; }
+::view-transition-old(root) { animation: none; }
+::view-transition-new(root) { animation: none; }
+::view-transition-group(content) { animation: none; }
+::view-transition-old(content) { animation: content-out 200ms ease both; }
+::view-transition-new(content) { animation: content-in 450ms ease-out 150ms both; }
+/* No old content means we come from the landing page: let the photo leave first. */
+::view-transition-new(content):only-child { animation-delay: 400ms; }
+/* The name leaves to the left together with the photo and returns the same way. */
+::view-transition-old(credit):only-child { animation: leave-right 600ms cubic-bezier(0.55, 0, 0.75, 0.4) both; }
+::view-transition-new(credit):only-child { animation: return-right 700ms cubic-bezier(0.2, 0.7, 0.3, 1) 200ms both; }
+::view-transition-old(welcome):only-child { animation: fly-left 600ms cubic-bezier(0.55, 0, 0.75, 0.4) both; }
+::view-transition-new(welcome):only-child { animation: fly-right 700ms cubic-bezier(0.2, 0.7, 0.3, 1) 200ms both; }
+::view-transition-group(site-header) { z-index: 1; }
+::view-transition-old(site-header) { display: none; }
+::view-transition-new(site-header) { animation: none; }
+
+/* The popup comes in from the left, on upright windows from below. */
+@keyframes popup-away { to { transform: translate(var(--away)); } }
+@keyframes popup-in { from { transform: translate(var(--away)); } }
+:root { --away: -100vw, 0; }
+@media (orientation: portrait) { :root { --away: 0, 60vh; } }
+::view-transition-old(popup):only-child { animation: popup-away 500ms cubic-bezier(0.55, 0, 0.75, 0.4) both; }
+::view-transition-new(popup):only-child { animation: popup-in 700ms cubic-bezier(0.2, 0.7, 0.3, 1) 300ms both; }
+
+/* The map stays in place between its own pages. */
+::view-transition-group(map) { animation: none; }
+::view-transition-old(map) { display: none; }
+::view-transition-new(map) { animation: none; }
+::view-transition-old(map):only-child { display: block; animation: content-out 200ms ease both; }
+::view-transition-new(map):only-child { animation: content-in 450ms ease-out 300ms both; }
+
+@media (prefers-reduced-motion: reduce) {
+  .world { transition: none; }
+  ::view-transition-group(*), ::view-transition-old(*), ::view-transition-new(*),
+  ::view-transition-old(*):only-child, ::view-transition-new(*):only-child { animation: none !important; }
+  ::view-transition-old(*) { display: none; }
+}
+
+@media print {
+  :root { --ink: #1d232b; --muted: #4f5a68; --accent: #9c402b; --line: #b9c3d3; color-scheme: light; }
+  html { font-size: 9.5pt; background: none; }
+  .lead { font-size: 1.05rem; }
+  .period { white-space: nowrap; }
+  .sky, .map, .site-header, .skip, .back, .legal { display: none; }
+  body:not(.home) main { max-width: none; padding: 0; }
+  .cv ol > li, .cv dl > div { grid-template-columns: 12.5rem 1fr; break-inside: avoid; padding-block: 0.5rem; }
+  .cv { margin-top: 1.5rem; }
+  .cv h2 { break-after: avoid; }
+}

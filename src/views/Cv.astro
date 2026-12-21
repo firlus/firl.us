@@ -1,0 +1,53 @@
+---
+import { getEntry } from 'astro:content';
+import Base from '../layouts/Base.astro';
+import { path, ui, type Lang } from '../i18n';
+const { lang } = Astro.props as { lang: Lang };
+const t = ui[lang];
+const entry = await getEntry('cv', lang);
+if (!entry) throw new Error(`src/content/cv/${lang}.yaml is missing`);
+const cv = entry.data;
+const sections = (['experience', 'education', 'volunteering'] as const).filter((key) => cv[key].length > 0);
+const empty = !cv.intro && sections.length === 0 && cv.skills.length === 0;
+---
+
+<Base lang={lang} segments={['cv']} title={t.nav.cv} description={t.cvDescription} pageType="ProfilePage" crumbs={[{ name: t.nav.cv, href: path(lang, 'cv') }]}>
+  <h1>{t.nav.cv}</h1>
+  {cv.intro && <p class="lead">{cv.intro}</p>}
+  {
+    sections.map((key) => (
+      <section class="cv">
+        <h2>{t.cv[key]}</h2>
+        <ol>
+          {cv[key].map((s) => (
+            <li>
+              <p class="period">{s.from && `${s.from} – ${s.to ?? t.today}`}</p>
+              <div>
+                <h3>{s.title}</h3>
+                <p class="organisation">{[s.organisation, s.location].filter(Boolean).join(', ')}</p>
+                {s.description && <p>{s.description}</p>}
+                {s.points.length > 0 && <ul>{s.points.map((point) => <li>{point}</li>)}</ul>}
+              </div>
+            </li>
+          ))}
+        </ol>
+      </section>
+    ))
+  }
+  {
+    cv.skills.length > 0 && (
+      <section class="cv">
+        <h2>{t.cv.skills}</h2>
+        <dl>
+          {cv.skills.map((s) => (
+            <div>
+              <dt>{s.group}</dt>
+              <dd>{s.items.join(', ')}</dd>
+            </div>
+          ))}
+        </dl>
+      </section>
+    )
+  }
+  {empty && <p>{t.empty}</p>}
+</Base>

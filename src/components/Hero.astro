@@ -1,0 +1,19 @@
+---
+import { Image } from 'astro:assets';
+import { photo } from '../photo';
+import { ui, type Lang } from '../i18n';
+
+const { lang } = Astro.props as { lang: Lang };
+---
+
+<Image
+  class="hero"
+  src={photo}
+  alt={ui[lang].photoAlt}
+  widths={[960, 1600, 2200, photo.width]}
+  sizes={`max(100vw, ${Math.round((photo.width / photo.height) * 100)}vh)`}
+  format="webp"
+  quality={82}
+  loading="eager"
+  fetchpriority="high"
+/>

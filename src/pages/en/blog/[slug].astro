@@ -1,0 +1,8 @@
+---
+import { articlePaths } from '../../../blog';
+import Article from '../../../views/Article.astro';
+
+export const getStaticPaths = () => articlePaths('en');
+---
+
+<Article lang="en" slug={Astro.params.slug} {...Astro.props} />

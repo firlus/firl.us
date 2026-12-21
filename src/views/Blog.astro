@@ -1,0 +1,16 @@
+---
+import Base from '../layouts/Base.astro';
+import PostList from '../components/PostList.astro';
+import { feedPosts } from '../blog';
+import { path, ui, type Lang } from '../i18n';
+const { lang } = Astro.props as { lang: Lang };
+const t = ui[lang];
+const posts = await feedPosts(lang);
+---
+
+<Base lang={lang} segments={['blog']} title={t.nav.blog} description={t.blogDescription} noindex={posts.length === 0} pageType="CollectionPage" crumbs={[{ name: t.nav.blog, href: path(lang, 'blog') }]}>
+  <h1>{t.nav.blog}</h1>
+  <p class="lead">{t.blogIntro}</p>
+  {posts.length === 0 && <p>{t.empty}</p>}
+  <PostList lang={lang} posts={posts} />
+</Base>

@@ -1,0 +1,14 @@
+---
+import { countryName, path, ui, type Lang } from '../i18n';
+interface Props {
+  lang: Lang;
+  category: 'report' | 'tip';
+  codes: string[];
+}
+const { lang, category, codes } = Astro.props;
+---
+
+<span>
+  {ui[lang].map[category]}:{' '}
+  {codes.map((code, i) => <>{i > 0 && ', '}<a href={path(lang, 'map', code.toLowerCase())}>{countryName(code, lang)}</a></>)}
+</span>

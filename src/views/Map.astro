@@ -1,0 +1,55 @@
+---
+import Base from '../layouts/Base.astro';
+import LegalLinks from '../components/LegalLinks.astro';
+import PostList from '../components/PostList.astro';
+import WorldMap from '../components/WorldMap.astro';
+import { countryPosts } from '../blog';
+import { countryName, path, ui, type Lang } from '../i18n';
+import { continentKeys, countries, type Continent } from '../worldmap';
+interface Props {
+  lang: Lang;
+  /** Continent, country code in lower case, or nothing for the whole world */
+  place?: string;
+}
+const { lang, place } = Astro.props;
+const t = ui[lang];
+const continent = continentKeys.find((key) => key === place);
+const country = place && !continent ? countries.get(place.toUpperCase()) : undefined;
+const title = country ? countryName(country.code, lang) : continent ? t.map.continents[continent] : t.nav.map;
+const up: Continent | undefined = country?.continent;
+const posts = country ? await countryPosts(lang, country.code) : [];
+const groups = [
+  { title: t.map.reports, posts: posts.filter((p) => p.entry.data.category === 'report') },
+  { title: t.map.tips, posts: posts.filter((p) => p.entry.data.category === 'tip') },
+].filter((g) => g.posts.length > 0);
+// Continents are only a section of the map, countries without posts say nothing.
+const noindex = !!place && groups.length === 0;
+const crumbs = [{ name: t.nav.map, href: path(lang, 'map') }, ...(country ? [{ name: title, href: path(lang, 'map', place!) }] : [])];
+---
+
+<Base lang={lang} segments={place ? ['map', place] : ['map']} title={country ? `${title}: ${t.map.countryTitle}` : title}
+  description={country ? `${title}: ${t.map.countryTitle}. ${posts.map((p) => p.entry.data.title).join(', ')}` : t.map.intro}
+  noindex={noindex} crumbs={crumbs} pageType="CollectionPage" fullscreen>
+  <WorldMap slot="top" lang={lang} />
+  {
+    country ? (
+      <div class="popup">
+        <a class="close" href={path(lang, 'map', up!)} aria-label={t.map.close}>×</a>
+        <h1>{title}</h1>
+        {groups.length === 0 && <p class="lead">{t.map.empty}</p>}
+        {groups.map((g) => (
+          <section>
+            <h2>{g.title}</h2>
+            <PostList lang={lang} posts={g.posts} showCountry={false} />
+          </section>
+        ))}
+        <p class="legal"><LegalLinks lang={lang} /></p>
+      </div>
+    ) : (
+      <>
+        <h1 class="visually-hidden">{title}</h1>
+        {continent ? <a class="map-back" href={path(lang, 'map')}>← {t.map.world}</a> : <p class="map-hint">{t.map.hint}</p>}
+      </>
+    )
+  }
+</Base>

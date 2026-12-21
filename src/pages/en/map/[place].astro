@@ -1,0 +1,10 @@
+---
+import { travelledCountries } from '../../../blog';
+import Map from '../../../views/Map.astro';
+import { continentKeys } from '../../../worldmap';
+
+export const getStaticPaths = async () =>
+  [...continentKeys, ...(await travelledCountries()).map((code) => code.toLowerCase())].map((place) => ({ params: { place } }));
+---
+
+<Map lang="en" place={Astro.params.place} />

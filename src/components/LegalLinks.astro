@@ -1,0 +1,8 @@
+---
+import { path, ui, type Lang } from '../i18n';
+const { lang } = Astro.props as { lang: Lang };
+const t = ui[lang].legal;
+---
+
+<a href={path(lang, 'impressum')}>{t.impressum}</a>
+<a href={path(lang, 'datenschutz')}>{t.datenschutz}</a>
