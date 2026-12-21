@@ -1,0 +1,51 @@
+# firl.us in production, behind Traefik. Complete as it is, no .env needed:
+# save it on the server as compose.yaml and run `docker compose up -d`.
+# New release: change the image tag below, then run the same command again.
+
+name: "firl-us"
+
+services:
+  web:
+    image: "ghcr.io/firlus/firl.us:0.1.0"
+    restart: always
+    networks:
+      - web
+    labels:
+      - "traefik.enable=true"
+      - "traefik.docker.network=web"
+      - "traefik.http.services.firl-us.loadbalancer.server.port=8080"
+
+      # The website itself
+      - "traefik.http.routers.firl-us.rule=Host(`firl.us`)"
+      - "traefik.http.routers.firl-us.entrypoints=websecure"
+      - "traefik.http.routers.firl-us.tls.certresolver=myresolver"
+      - "traefik.http.routers.firl-us.service=firl-us"
+
+      # All other addresses redirect permanently (301) to the same page on https://firl.us.
+      # One router each, so that every domain gets its own certificate: if the DNS of one
+      # is wrong, the others still work.
+      - "traefik.http.middlewares.firl-us-canonical.redirectregex.regex=^https?://[^/]+/(.*)"
+      - "traefik.http.middlewares.firl-us-canonical.redirectregex.replacement=https://firl.us/$${1}"
+      - "traefik.http.middlewares.firl-us-canonical.redirectregex.permanent=true"
+
+      - "traefik.http.routers.firl-us-www.rule=Host(`www.firl.us`)"
+      - "traefik.http.routers.firl-us-www.entrypoints=websecure"
+      - "traefik.http.routers.firl-us-www.tls.certresolver=myresolver"
+      - "traefik.http.routers.firl-us-www.middlewares=firl-us-canonical"
+      - "traefik.http.routers.firl-us-www.service=firl-us"
+
+      - "traefik.http.routers.firlus-dev.rule=Host(`firlus.dev`) || Host(`www.firlus.dev`)"
+      - "traefik.http.routers.firlus-dev.entrypoints=websecure"
+      - "traefik.http.routers.firlus-dev.tls.certresolver=myresolver"
+      - "traefik.http.routers.firlus-dev.middlewares=firl-us-canonical"
+      - "traefik.http.routers.firlus-dev.service=firl-us"
+
+      - "traefik.http.routers.4lus-de.rule=Host(`4lus.de`) || Host(`www.4lus.de`)"
+      - "traefik.http.routers.4lus-de.entrypoints=websecure"
+      - "traefik.http.routers.4lus-de.tls.certresolver=myresolver"
+      - "traefik.http.routers.4lus-de.middlewares=firl-us-canonical"
+      - "traefik.http.routers.4lus-de.service=firl-us"
+
+networks:
+  web:
+    external: true

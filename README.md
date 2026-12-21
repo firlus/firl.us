@@ -103,10 +103,12 @@ A pushed Git tag builds and publishes the image with the same tag
 git tag 0.1.0 && git push origin 0.1.0   # → ghcr.io/firlus/firl.us:0.1.0
 ```
 
-First time on the server: copy `deploy/prod/` there and create `.env` from `.env.example`. While the
-package is private, also run `docker login ghcr.io` with a token that has `read:packages`.
-For each release set `APP_VERSION` in `.env`, then:
+On the server, save `compose.production.yaml` as `compose.yaml`; it needs no `.env`. For each release
+change the image tag in it, then run:
 
 ```sh
-docker compose pull && docker compose up -d
+docker compose up -d
 ```
+
+`firl.us` is the canonical address. `www.firl.us`, `firlus.dev` and `4lus.de` (with and without www)
+redirect to the same page there.

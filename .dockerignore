@@ -5,6 +5,6 @@ dist
 .env
 background.jpeg
 background.png
-deploy/prod
+compose.production.yaml
 README.md
 .github
