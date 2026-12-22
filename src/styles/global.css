@@ -196,14 +196,20 @@ body.fullscreen main { view-transition-name: none; max-width: none; padding: 0; 
 /* The invisible stroke makes the gaps between countries clickable as well. */
 .country { fill: #8b8b8b; stroke: transparent; stroke-width: 2.6; stroke-linejoin: round; pointer-events: all; transition: fill 200ms; }
 .country.visited { fill: #fff; }
-.country.tiny { stroke: #7a2a1f; stroke-width: 0.4; }
+.country.tiny:not(.island) { stroke: #7a2a1f; stroke-width: 0.4; }
 /* The place under the pointer; on the world map that is a whole continent */
 .continent.hover .country, .country.hover { fill: #a9a3a0; }
 .continent.hover .country.visited { fill: #fff; }
 .country.visited.hover { fill: var(--accent); }
 .map-label { position: absolute; top: 0; left: 0; padding: 0.15em 0.6em; font: 0.75rem/1.8 var(--mono); white-space: nowrap; background: #1c0b10; pointer-events: none; }
 .map-back { position: fixed; left: var(--gutter); bottom: 1.5rem; padding: 0.4em 0.8em; font: 0.8rem/1.8 var(--mono); text-decoration: none; background: #1c0b10; }
-.map-hint { position: fixed; left: var(--gutter); bottom: 1.5rem; max-width: min(23rem, 100vw - 2 * var(--gutter)); padding: 0.5em 0.8em; font: 0.75rem/1.6 var(--mono); background: #1c0b10; pointer-events: none; }
+.map-hint { position: fixed; left: var(--gutter); bottom: 1.5rem; max-width: min(25rem, 100vw - 2 * var(--gutter)); padding: 0.5em 0.8em; font: 0.75rem/1.6 var(--mono); background: #1c0b10; pointer-events: none; }
+.map-hint p { margin: 0; }
+.map-hint button { margin: 0 0 0.3em; padding: 0; font: inherit; font-size: 1.15em; font-weight: 700; text-align: left; text-decoration: underline dotted 1px; text-underline-offset: 0.3em; color: var(--accent); background: none; border: 0; cursor: help; pointer-events: auto; }
+/* Explains the number, above the box */
+.count-note { position: absolute; left: 0; bottom: calc(100% + 0.4rem); width: 100%; padding: 0.5em 0.8em; background: #1c0b10; visibility: hidden; opacity: 0; transition: opacity 150ms, visibility 150ms; }
+.map-hint button:hover + .count-note, .map-hint button:focus + .count-note { visibility: visible; opacity: 1; }
+.map-hint .note { opacity: 0.75; }
 @media (max-width: 48rem) { .map-hint { bottom: 4rem; } }
 /* Low windows: narrow enough to stay left of South America */
 @media (max-height: 44rem) and (min-aspect-ratio: 1/1) { .map-hint { max-width: 14rem; bottom: 1.5rem; font-size: 0.65rem; } }

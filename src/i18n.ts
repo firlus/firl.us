@@ -1,3 +1,5 @@
+import { territories } from './territories';
+
 export const languages = ['de', 'en'] as const;
 export type Lang = (typeof languages)[number];
 
@@ -49,6 +51,9 @@ export const ui = {
       },
       visited: 'besucht',
       notVisited: 'noch nicht besucht',
+      count: 'Länder und Territorien besucht',
+      unCountries: 'UN-Länder',
+      unNote: 'Als UN-Länder zählen auch die Beobachterstaaten Vatikanstadt und Palästina.',
       report: 'Reisebericht',
       tip: 'Empfehlung',
       reports: 'Reiseberichte',
@@ -97,6 +102,9 @@ export const ui = {
       },
       visited: 'visited',
       notVisited: 'not visited yet',
+      count: 'countries and territories visited',
+      unCountries: 'UN countries',
+      unNote: 'UN countries include the observer states Vatican City and Palestine.',
       report: 'Travel report',
       tip: 'Recommendation',
       reports: 'Travel reports',
@@ -118,7 +126,7 @@ export function path(lang: Lang, ...segments: string[]): string {
 }
 
 export const countryName = (code: string, lang: Lang): string =>
-  new Intl.DisplayNames([lang], { type: 'region' }).of(code) ?? code;
+  territories[code]?.name[lang] ?? new Intl.DisplayNames([lang], { type: 'region' }).of(code) ?? code;
 
 export const formatDate = (date: Date, lang: Lang): string =>
   new Intl.DateTimeFormat(lang === 'de' ? 'de-DE' : 'en-GB', { dateStyle: 'long', timeZone: 'UTC' }).format(date);

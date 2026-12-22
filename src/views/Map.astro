@@ -3,8 +3,9 @@ import Base from '../layouts/Base.astro';
 import LegalLinks from '../components/LegalLinks.astro';
 import PostList from '../components/PostList.astro';
 import WorldMap from '../components/WorldMap.astro';
-import { countryPosts } from '../blog';
+import { countryPosts, travelledCountries } from '../blog';
 import { countryName, path, ui, type Lang } from '../i18n';
+import { isUnCountry } from '../territories';
 import { continentKeys, countries, type Continent } from '../worldmap';
 interface Props {
   lang: Lang;
@@ -18,6 +19,10 @@ const country = place && !continent ? countries.get(place.toUpperCase()) : undef
 const title = country ? countryName(country.code, lang) : continent ? t.map.continents[continent] : t.nav.map;
 const up: Continent | undefined = country?.continent;
 const posts = country ? await countryPosts(lang, country.code) : [];
+const travelled = await travelledCountries();
+const others = travelled.filter((code) => !isUnCountry(code)).map((code) => countryName(code, lang));
+others.sort((a, b) => a.localeCompare(b, lang));
+const breakdown = [`${travelled.length - others.length} ${t.map.unCountries}`, others.join(', ')].filter(Boolean).join(' + ');
 const groups = [
   { title: t.map.reports, posts: posts.filter((p) => p.entry.data.category === 'report') },
   { title: t.map.tips, posts: posts.filter((p) => p.entry.data.category === 'tip') },
@@ -48,7 +53,16 @@ const crumbs = [{ name: t.nav.map, href: path(lang, 'map') }, ...(country ? [{ n
     ) : (
       <>
         <h1 class="visually-hidden">{title}</h1>
-        {continent ? <a class="map-back" href={path(lang, 'map')}>← {t.map.world}</a> : <p class="map-hint">{t.map.hint}</p>}
+        {continent ? <a class="map-back" href={path(lang, 'map')}>← {t.map.world}</a> : (
+          <div class="map-hint">
+            <button type="button" aria-describedby="count-note">{travelled.length} {t.map.count}</button>
+            <div class="count-note" id="count-note" role="tooltip">
+              <p>{breakdown}</p>
+              <p class="note">{t.map.unNote}</p>
+            </div>
+            <p>{t.map.hint}</p>
+          </div>
+        )}
       </>
     )
   }

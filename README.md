@@ -63,6 +63,13 @@ are generated at build time from Natural Earth data in `src/worldmap.ts` (`COARS
 the borders are, `GAP`: space between countries, `views`: section shown per continent). Crimea is
 assigned to Ukraine there.
 
+Unrecognised territories are defined in `src/territories.ts` with codes from the range ISO leaves for
+private use: `XT` Transnistria, `XH` Abkhazia, `XO` South Ossetia, `XN` Northern Cyprus, `XS` Somaliland
+(plus the common `XK` for Kosovo). They work like any other code in `src/travel.ts` and in `country:`.
+
+Overseas territories with an ISO code (Guadeloupe `GP`, Gibraltar `GI`, ...) are places of their own,
+see `overseas` in the same file. The counter on the map counts every visited country and territory.
+
 ## Other content
 
 - CV: `src/content/cv/{de,en}.yaml`

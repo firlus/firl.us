@@ -3,7 +3,7 @@ type: article
 title: Guide for Traveling to Transnistria (Pridnestrovie)
 date: 2026-12-21
 summary: Tips and tricks for traveling to Moldova's break-away country Transnistria (Pridnestrovie) based on my trip to the region in 2026
-country: MD
+country: [MD, XT]
 category: tip
 ---
 

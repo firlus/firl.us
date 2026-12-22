@@ -27,7 +27,7 @@ const boxText = (b: Box) => [b.x, b.y, b.w, b.h].join();
           <g class="continent" data-place={key} data-box={boxText(continents[key])} data-name={t.continents[key]}>
             {list.filter((c) => c.continent === key).map((c) => (
               <path
-                class:list={['country', { visited: c.visited, tiny: c.tiny }]}
+                class:list={['country', { visited: c.visited, tiny: c.tiny, island: c.island }]}
                 d={c.path}
                 data-place={c.code.toLowerCase()}
                 data-box={boxText(c)}
