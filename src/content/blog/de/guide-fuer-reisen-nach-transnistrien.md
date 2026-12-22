@@ -3,6 +3,8 @@ type: article
 title: Guide für Reisen nach Transnistrien (Pridnestrowien)
 date: 2026-12-21
 summary: Tipps und Tricks für Reisen in Moldaus abtrünnige Region Transnistrien (Pridnestrowien), basierend auf meiner Reise in die Region 2026
+country: MD
+category: tip
 ---
 
 Dieser Guide dreht sich vor allem um die praktischen Details einer Reise nach Pridnestrowien. Empfehlungen findest du in meinem Reisetagebuch!

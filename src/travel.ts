@@ -3,8 +3,10 @@
 // prettier-ignore
 export const visited = [
   // Europe
-  'AL', 'AT', 'BA', 'BE', 'BG', 'CH', 'CZ', 'DE', 'DK', 'ES', 'FR', 'GR', 'HR', 'HU', 'IT', 'LI', 'LT', 'MD', 'ME', 'MK',
+  'AL', 'AT', 'BA', 'BE', 'BG', 'CH', 'CZ', 'DE', 'DK', 'ES', 'FR', 'GB', 'GR', 'HR', 'HU', 'IT', 'LI', 'LT', 'MD', 'ME', 'MK',
   'MT', 'NL', 'PL', 'PT', 'RO', 'RS', 'SE', 'SI', 'SK', 'SM', 'UA', 'VA', 'XK',
+  // Africa
+  'EG',
   // Asia
   'CN', 'GE', 'TR', 'VN',
   // North America
