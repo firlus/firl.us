@@ -80,6 +80,12 @@ const nav = [
     <meta property="og:image:alt" content={t.photoAlt} />
     <meta name="twitter:card" content="summary_large_image" />
     {!noindex && <script is:inline type="application/ld+json" set:html={structuredData({ lang, url: canonical, title: fullTitle, description: text, type: pageType, crumbs, article })} />}
+    <!-- Privacy-friendly analytics by Plausible -->
+    <script is:inline async src="https://plausible.rathauslotse.de/js/pa-WDdBO4z6xKLFWfA7WV93u.js"></script>
+    <script is:inline>
+      window.plausible=window.plausible||function(){(plausible.q=plausible.q||[]).push(arguments)},plausible.init=plausible.init||function(i){plausible.o=i||{}};
+      plausible.init()
+    </script>
     <ClientRouter />
   </head>
   <body class:list={{ home, fullscreen }}>

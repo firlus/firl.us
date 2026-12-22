@@ -27,9 +27,13 @@ I need this data to deliver the website and to detect errors and attacks. The le
 
 I delete the log files as soon as I no longer need them, after 14 days at the latest.
 
-## 3. No cookies, no third-party content
+## 3. No cookies, visitor statistics with Plausible
 
-This website sets no cookies and does not measure visits. Fonts, scripts and images are stored on its own server. Loading a page sends no data to third parties such as Google. That is why there is no cookie banner.
+This website sets no cookies. Fonts and images are stored on its own server. Loading a page sends no data to third parties such as Google. That is why there is no cookie banner.
+
+To see how many people read which pages, I use a self-hosted instance of Plausible Analytics at plausible.rathauslotse.de. Plausible sets no cookies and stores nothing on your device. Each page view transmits the page visited, the referrer, browser, operating system, device type and the country derived from the IP address. From the IP address and the browser identifier, Plausible builds an identifier hashed with a key that changes daily; the IP address itself is not stored. No visit can therefore be traced to a person or followed across days or websites. I only see aggregated figures.
+
+The legal basis is Art. 6(1)(f) GDPR. My legitimate interest is knowing which content is read. You can object by using a content or tracking blocker in your browser.
 
 So that you return to the same spot when you go back, your browser remembers the scroll position of the pages you visited (session storage). This information stays on your device, is not sent to me and disappears when you close the tab. It is necessary for the website to work (§ 25(2) no. 2 TDDDG).
 
@@ -82,4 +86,4 @@ I make no decisions based solely on automated processing (Art. 22 GDPR).
 
 I update this policy when the website, my procedures or the law change. The version published here applies.
 
-Last updated: 21 December 2026
+Last updated: 22 December 2026

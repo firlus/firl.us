@@ -27,9 +27,13 @@ Ich brauche diese Daten, um die Website auszuliefern und um Fehler und Angriffe 
 
 Ich lösche die Logfiles, sobald ich sie nicht mehr brauche, spätestens nach 14 Tagen.
 
-## 3. Keine Cookies, keine Inhalte von Drittanbietern
+## 3. Keine Cookies, Reichweitenmessung mit Plausible
 
-Diese Website setzt keine Cookies und misst keine Besuche. Schriften, Skripte und Bilder liegen auf dem eigenen Server. Beim Aufruf werden keine Daten an Drittanbieter wie Google übertragen. Deshalb gibt es keinen Cookie-Banner.
+Diese Website setzt keine Cookies. Schriften und Bilder liegen auf dem eigenen Server. Beim Aufruf werden keine Daten an Drittanbieter wie Google übertragen. Deshalb gibt es keinen Cookie-Banner.
+
+Um zu sehen, wie viele Menschen welche Seiten lesen, nutze ich eine selbst betriebene Instanz von Plausible Analytics unter plausible.rathauslotse.de. Plausible setzt keine Cookies und speichert nichts auf Ihrem Gerät. Bei jedem Seitenaufruf werden die aufgerufene Seite, der Referrer, Browser, Betriebssystem, Gerätetyp und das aus der IP-Adresse abgeleitete Land übermittelt. Aus IP-Adresse und Browserkennung bildet Plausible eine Kennung, die mit einem täglich wechselnden Schlüssel gehasht wird; die IP-Adresse selbst wird nicht gespeichert. So lässt sich kein Besuch einer Person zuordnen und nicht über mehrere Tage oder Websites verfolgen. Ich sehe nur zusammengefasste Zahlen.
+
+Rechtsgrundlage ist Art. 6 Abs. 1 lit. f DSGVO. Mein berechtigtes Interesse ist zu erfahren, welche Inhalte gelesen werden. Sie können widersprechen, indem Sie in Ihrem Browser einen Inhalts- oder Trackingblocker verwenden.
 
 Damit Sie beim Zurückblättern wieder an derselben Stelle landen, merkt sich Ihr Browser die Scrollposition der besuchten Seiten (Session Storage). Diese Angabe bleibt auf Ihrem Gerät, wird nicht an mich übertragen und verschwindet, wenn Sie den Tab schließen. Das ist für die Funktion der Website erforderlich (§ 25 Abs. 2 Nr. 2 TDDDG).
 
@@ -82,4 +86,4 @@ Ich treffe keine Entscheidungen, die allein auf automatisierter Verarbeitung ber
 
 Ich passe diese Erklärung an, wenn sich die Website, meine Abläufe oder die Rechtslage ändern. Es gilt die hier veröffentlichte Fassung.
 
-Stand: 21.12.2026
+Stand: 22.12.2026
