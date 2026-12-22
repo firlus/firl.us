@@ -3,7 +3,6 @@ type: article
 title: Die Freisinger Corona-Rebellen und die AfD
 date: 2020-11-27
 summary: Wer steckt hinter der Telegram-Gruppe „Corona-Rebellen Freising“? Eine Auswertung der öffentlichen Chatdaten vom November 2020.
-draft: true
 ---
 
 Die sogenannte Querdenker\*innen-Bewegung dürfte den meisten inzwischen ein Begriff sein. Hauptsächlich wahrscheinlich durch Demonstrationen, um augenscheinlich Kritik an den Corona-Maßnahmen zu üben, was sich aber in der Praxis oft als ein wirrer Mix aus absurden Verschwörungstheorien und rechten Parolen entpuppt.

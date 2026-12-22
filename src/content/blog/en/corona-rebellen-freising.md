@@ -3,7 +3,6 @@ type: article
 title: Freising’s “Corona Rebels” and the AfD
 date: 2020-11-27
 summary: Who is behind the Telegram group “Corona-Rebellen Freising”? An analysis of the public chat data from November 2020.
-draft: true
 ---
 
 By now, most people in Germany will have heard of the so-called Querdenker (“lateral thinkers”) movement. They probably know it mainly from demonstrations that are ostensibly about criticising the coronavirus measures, but in practice often turn out to be a muddled mix of absurd conspiracy theories and right-wing slogans.

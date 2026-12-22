@@ -6,7 +6,7 @@ name: "firl-us"
 
 services:
   web:
-    image: "ghcr.io/firlus/firl.us:0.2.0"
+    image: "ghcr.io/firlus/firl.us:0.3.0"
     restart: always
     networks:
       - web
